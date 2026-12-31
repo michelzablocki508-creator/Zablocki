@@ -12,7 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o *.zip -d projeto
+      - run: unzip -o $ZIP -d projeto
+        env:
+          ZIP: Zablocki-corrigido.zip
       - run: gradle assembleDebug
         working-directory: projeto
       - uses: actions/upload-artifact@v4
